@@ -1,0 +1,31 @@
+yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
+sudo yabai --load-sa
+
+# bsp or float (default: float)
+yabai -m config layout bsp
+
+yabai -m config window_placemtn second_child
+
+# Set all padding and gaps to 20pt (default: 0)
+yabai -m config top_padding    8
+yabai -m config bottom_padding 8
+yabai -m config left_padding   8
+yabai -m config right_padding  8
+yabai -m config window_gap     8
+
+# window shadow
+yabai -m config window_shadow off
+
+# space
+MAX_SPACES=7
+current_spaces=$(yabai -m query --spaces | jq 'length')
+while [ "$current_spaces" -lt "$MAX_SPACES" ]; do
+  yabai -m space --create
+  current_spaces=$((current_spaces + 1))
+done
+
+# change window focus within space
+yabai -m rule --add label="Zen PIP" app="^Zen$" title="^(Picture-in-Picture)$" manage=off
+yabai -m rule --add label="Firfox PIP" app="^Firefox$" title="^(Picture-in-Picture)$" manage=off`
+# plugins
+yabai -m signal --add event=space_changed action="sh ~/.config/yabai/plugins/focus_current_space_window.sh"
